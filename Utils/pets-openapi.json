@@ -1,0 +1,221 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Pets API",
+    "description": "API for managing dogs and cats",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://api.pets.example.com/v1"
+    }
+  ],
+  "paths": {
+    "/dogs": {
+      "get": {
+        "operationId": "listDogs",
+        "summary": "List all dogs",
+        "parameters": [
+          {
+            "name": "breed",
+            "in": "query",
+            "schema": { "type": "string" },
+            "description": "Filter by breed"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": { "type": "integer", "default": 20 }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A list of dogs",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/Dog" }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "createDog",
+        "summary": "Create a new dog",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/DogInput" }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Dog created",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Dog" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dogs/{id}": {
+      "get": {
+        "operationId": "getDog",
+        "summary": "Get a dog by ID",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A dog",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Dog" }
+              }
+            }
+          },
+          "404": { "description": "Dog not found" }
+        }
+      }
+    },
+    "/cats": {
+      "get": {
+        "operationId": "listCats",
+        "summary": "List all cats",
+        "parameters": [
+          {
+            "name": "breed",
+            "in": "query",
+            "schema": { "type": "string" },
+            "description": "Filter by breed"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": { "type": "integer", "default": 20 }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A list of cats",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/Cat" }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "createCat",
+        "summary": "Create a new cat",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CatInput" }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Cat created",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Cat" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/cats/{id}": {
+      "get": {
+        "operationId": "getCat",
+        "summary": "Get a cat by ID",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A cat",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Cat" }
+              }
+            }
+          },
+          "404": { "description": "Cat not found" }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Dog": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "breed": { "type": "string" },
+          "age": { "type": "integer" },
+          "weight_kg": { "type": "number" },
+          "vaccinated": { "type": "boolean" }
+        }
+      },
+      "DogInput": {
+        "type": "object",
+        "required": ["name", "breed"],
+        "properties": {
+          "name": { "type": "string" },
+          "breed": { "type": "string" },
+          "age": { "type": "integer" },
+          "weight_kg": { "type": "number" },
+          "vaccinated": { "type": "boolean" }
+        }
+      },
+      "Cat": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "breed": { "type": "string" },
+          "age": { "type": "integer" },
+          "indoor": { "type": "boolean" },
+          "vaccinated": { "type": "boolean" }
+        }
+      },
+      "CatInput": {
+        "type": "object",
+        "required": ["name", "breed"],
+        "properties": {
+          "name": { "type": "string" },
+          "breed": { "type": "string" },
+          "age": { "type": "integer" },
+          "indoor": { "type": "boolean" },
+          "vaccinated": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

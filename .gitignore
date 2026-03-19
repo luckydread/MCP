@@ -1,0 +1,7 @@
+## .NET
+bin/
+obj/
+*.user
+
+## Secrets
+Properties/launchSettings.json

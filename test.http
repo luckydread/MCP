@@ -1,0 +1,94 @@
+@baseUrl = http://localhost:5227
+@sessionId = YOUR_SESSION_ID_HERE
+
+### Step 1: Get access token (client credentials)
+# @name tokenResponse
+POST {{baseUrl}}/oauth/token
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=client_credentials&client_id=client1&client_secret=secret1
+
+###
+
+@accessToken = {{tokenResponse.response.body.access_token}}
+
+### Step 2: Connect to SSE (run in terminal, keep open)
+# curl -N -H "Authorization: Bearer YOUR_TOKEN" http://localhost:5227/sse
+
+### Step 3: Initialize
+POST {{baseUrl}}/message?sessionId={{sessionId}}
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "initialize",
+  "params": {
+    "protocolVersion": "2024-11-05",
+    "capabilities": {},
+    "clientInfo": { "name": "rest-client", "version": "1.0" }
+  }
+}
+
+### Step 4: List tools
+POST {{baseUrl}}/message?sessionId={{sessionId}}
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "method": "tools/list",
+  "params": {}
+}
+
+### Step 5: Call echo
+POST {{baseUrl}}/message?sessionId={{sessionId}}
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "method": "tools/call",
+  "params": {
+    "name": "echo",
+    "arguments": { "message": "Hello from REST Client!" }
+  }
+}
+
+### Step 6: Call get_current_time
+POST {{baseUrl}}/message?sessionId={{sessionId}}
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+  "jsonrpc": "2.0",
+  "id": 4,
+  "method": "tools/call",
+  "params": {
+    "name": "get_current_time",
+    "arguments": {}
+  }
+}
+
+### Step 7: Ask a question about the API
+POST {{baseUrl}}/message?sessionId={{sessionId}}
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+  "jsonrpc": "2.0",
+  "id": 5,
+  "method": "tools/call",
+  "params": {
+    "name": "ask_api_question",
+    "arguments": { "question": "How do I create a new dog?" }
+  }
+}
